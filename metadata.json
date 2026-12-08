@@ -1,0 +1,6 @@
+{
+  "name": "할 일 룰렛 — 스마트 플래너",
+  "description": "망설일 때 돌려보세요. 후보 할 일을 추가하고 룰렛을 돌려 날짜별로 일정을 배정하는 스마트 플래너입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

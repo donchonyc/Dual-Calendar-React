@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캘린더 홈 — 스마트 플래너</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-container': '#FDF3E7',
+        'on-amber-container': '#7A4B16',
+        'timetable-container': '#EEF0FF',
+        'on-timetable-container': '#2A39B8',
+        'schedule-container': '#E6F5F1',
+        'on-schedule-container': '#0F5C4D',
+        'spotlight': '#13151A',
+        'on-spotlight': '#FFFFFF',
+        'on-spotlight-muted': '#A1A7B3',
+        'light-primary': '#3E4FD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DFE0FF',
+        'light-on-primary-container': '#00179C',
+        'light-secondary': '#545A8F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8EAFA',
+        'light-on-secondary-container': '#252C5D',
+        'light-tertiary': '#7C3200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#562000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#13151A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F7FB',
+        'light-surface-container': '#EEF0F6',
+        'light-surface-container-high': '#E4E7F0',
+        'light-on-surface': '#13151A',
+        'light-on-surface-variant': '#5C5D6C',
+        'light-outline': '#757686',
+        'light-outline-variant': '#E6E8F0',
+        'dark-primary': '#BCC2FF',
+        'dark-on-primary': '#00179C',
+        'dark-primary-container': '#2033BB',
+        'dark-on-primary-container': '#DFE0FF',
+        'dark-secondary': '#BCC2FE',
+        'dark-on-secondary': '#252C5D',
+        'dark-secondary-container': '#3C4375',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#562000',
+        'dark-tertiary-container': '#793000',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131B',
+        'dark-on-background': '#E3E1ED',
+        'dark-surface': '#1A1B23',
+        'dark-surface-container-lowest': '#12131B',
+        'dark-surface-container-low': '#1E1F27',
+        'dark-surface-container': '#262730',
+        'dark-surface-container-high': '#30313C',
+        'dark-on-surface': '#E3E1ED',
+        'dark-on-surface-variant': '#C5C5D7',
+        'dark-outline': '#8F8FA0',
+        'dark-outline-variant': '#343542',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Editorial Dark Hero Band -->
+    <header class="bg-spotlight text-on-spotlight px-page-margin pt-gutter-xl pb-section rounded-b-xl">
+      <!-- Top Bar: Year/Today Pill + Top-Right Switch Toggle -->
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            오늘 12/8
+          </span>
+          <span class="font-body text-body-sm text-on-spotlight-muted tabular-nums" data-design-text-token="body-sm">
+            2026년 화요일
+          </span>
+        </div>
+
+        <!-- Top-Right Switch Toggle: 일일 할 일 vs 디데이 -->
+        <div role="tablist" aria-label="일일 할 일 / 디데이 전환" class="inline-flex items-center p-gutter-xs rounded-lg bg-dark-surface-container-high shrink-0">
+          <button role="tab" id="home-tab-daily" aria-selected="true" aria-controls="home-panel-daily" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">일일 할 일</span>
+          </button>
+          <button role="tab" id="home-tab-dday" aria-selected="false" aria-controls="home-panel-dday" type="button" class="px-gutter-md py-gutter-xs rounded-md text-on-spotlight-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-spotlight">
+            <span data-design-text-token="label-sm">디데이</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Month Display + Imminent D-Day Pulse -->
+      <div class="flex items-end justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h1 id="hero-month" class="font-display text-display-lg-mobile text-on-spotlight tabular-nums" data-design-text-token="display-lg-mobile">
+            12월
+          </h1>
+          <p id="hero-summary" class="font-body text-body-sm text-on-spotlight-muted tabular-nums" data-design-text-token="body-sm">
+            이번 주 시간표 4개 · 일정 5개
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="이전 달" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-on-spotlight transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button type="button" aria-label="다음 달" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-on-spotlight transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Imminent D-Day Pill inside Hero -->
+      <div class="rounded-lg bg-amber-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-spotlight text-on-spotlight font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+            D-2
+          </span>
+          <span class="font-label text-label-sm text-on-amber-container truncate" data-design-text-token="label-sm">
+            운영체제 보고서 마감 임박
+          </span>
+        </div>
+        <span class="font-label text-label-sm text-on-amber-container tabular-nums shrink-0" data-design-text-token="label-sm">
+          12/10 (목)
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+      <!-- Default Monthly Calendar Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="월간 캘린더" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg shadow-sm">
+        <div class="grid grid-cols-7 text-center mb-gutter-sm">
+          <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">일</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">월</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">화</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">수</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">목</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">금</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">토</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-y-gutter-xs text-center"></div>
+
+        <!-- Legend Bar -->
+        <div class="mt-gutter-md pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+              시간표
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-schedule-container"></span>
+              일정
+            </span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-amber-container" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-on-amber-container"></span>
+            디데이
+          </span>
+        </div>
+      </section>
+
+      <!-- PANEL 1: Daily / Weekly Tasks (시간표 vs 일정) -->
+      <div id="home-panel-daily" role="tabpanel" aria-labelledby="home-tab-daily" class="flex flex-col gap-gutter-lg">
+        <!-- Category Filter Chips -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-filter="all" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">전체</span>
+            </button>
+            <button type="button" data-filter="timetable" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">시간표</span>
+            </button>
+            <button type="button" data-filter="schedule" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">일정</span>
+            </button>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            12월 2주차
+          </span>
+        </div>
+
+        <!-- Selected Day Schedule & Timetable Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl shadow-sm">
+          <header class="flex items-center justify-between mb-gutter-md">
+            <div>
+              <h2 id="selected-day-title" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+                12월 8일 화요일
+              </h2>
+              <p id="selected-day-subtitle" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                시간표 2개 · 일정 3개
+              </p>
+            </div>
+            <button type="button" id="open-add-modal-btn" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:opacity-80">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">일정 추가</span>
+            </button>
+          </header>
+
+          <div id="daily-task-list" class="divide-y divide-light-outline-variant"></div>
+        </article>
+      </div>
+
+      <!-- PANEL 2: D-Day Planner Mode -->
+      <div id="home-panel-dday" role="tabpanel" aria-labelledby="home-tab-dday" class="hidden flex-col gap-gutter-lg">
+        <!-- Spotlight Card 1: Imminent -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-spotlight text-on-spotlight p-gutter-xl">
+          <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-amber-container text-on-amber-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                임박
+              </span>
+              <h2 class="font-title text-title-md text-on-spotlight" data-design-text-token="title-md">
+                운영체제 보고서
+              </h2>
+            </div>
+            <span class="font-body text-body-sm text-on-spotlight-muted tabular-nums shrink-0" data-design-text-token="body-sm">
+              12월 10일 목요일
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between mb-gutter-lg">
+            <p class="font-display text-display-lg-mobile text-on-spotlight tabular-nums" data-design-text-token="display-lg-mobile">
+              2일 남았어요
+            </p>
+            <span class="font-title text-title-md text-on-spotlight-muted tabular-nums" data-design-text-token="title-md">
+              D-2
+            </span>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full py-gutter-md rounded-md bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">마감 체크리스트 열기</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Spotlight Card 2: Priority -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-spotlight text-on-spotlight p-gutter-xl">
+          <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                중요
+              </span>
+              <h2 class="font-title text-title-md text-on-spotlight" data-design-text-token="title-md">
+                다가오는 면접
+              </h2>
+            </div>
+            <span class="font-body text-body-sm text-on-spotlight-muted tabular-nums shrink-0" data-design-text-token="body-sm">
+              12월 17일 목요일
+            </span>
+          </header>
+
+          <div class="flex items-baseline justify-between mb-gutter-lg">
+            <p class="font-display text-display-lg-mobile text-on-spotlight tabular-nums" data-design-text-token="display-lg-mobile">
+              9일 남았어요
+            </p>
+            <span class="font-title text-title-md text-on-spotlight-muted tabular-nums" data-design-text-token="title-md">
+              D-9
+            </span>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full py-gutter-md rounded-md bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">예상 질문 연습하기</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Bottom App Navigation Bar -->
+    <nav aria-label="하단 메뉴" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+      <div class="grid grid-cols-4 text-center">
+        <a href="#calendar-home" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">캘린더</span>
+        </a>
+        <a href="#weekly" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">date_range</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">주간</span>
+        </a>
+        <a href="#shared" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">groups</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">공유</span>
+        </a>
+        <a href="#settings" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">설정</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Add Task Modal: Choose Direct Input vs Random Roulette -->
+    <div id="add-task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-30 items-end justify-center bg-spotlight/50 p-gutter-md">
+      <div class="w-full max-w-md rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p id="modal-day-label" class="font-body text-body-sm text-light-primary tabular-nums" data-design-text-token="body-sm">
+              12월 8일 화요일
+            </p>
+            <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              할 일 추가 방식 선택
+            </h2>
+          </div>
+          <button type="button" id="close-modal-btn" aria-label="닫기" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+
+        <!-- Choice Tabs: 직접 입력 vs 룰렛 돌리기 -->
+        <div role="tablist" aria-label="추가 방식" class="grid grid-cols-2 p-gutter-xs rounded-lg bg-light-surface-container">
+          <button role="tab" id="add-mode-direct" aria-selected="true" type="button" class="py-gutter-sm rounded-md bg-light-surface text-light-primary shadow-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">직접 입력</span>
+          </button>
+          <button role="tab" id="add-mode-roulette" aria-selected="false" type="button" class="py-gutter-sm rounded-md text-light-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">할 일 룰렛</span>
+          </button>
+        </div>
+
+        <!-- Direct Input Panel -->
+        <form id="direct-add-form" class="flex flex-col gap-gutter-md">
+          <input type="text" id="direct-task-title" placeholder="생각해 둔 할 일을 입력하세요" aria-label="할 일 이름" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <input type="text" id="direct-task-time" value="16:00" aria-label="시간" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <select id="direct-task-kind" aria-label="분류" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+              <option value="schedule">일정</option>
+              <option value="timetable">시간표</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">이 날에 추가하기</span>
+          </button>
+        </form>
+
+        <!-- Roulette Panel -->
+        <div id="roulette-add-panel" class="hidden flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <input type="text" id="modal-roulette-input" placeholder="후보 할 일 추가" aria-label="룰렛 후보 입력" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <button type="button" id="modal-roulette-add-btn" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">추가</span>
+            </button>
+          </div>
+
+          <div id="modal-roulette-chips" class="flex flex-wrap gap-gutter-xs"></div>
+
+          <div class="rounded-lg bg-spotlight text-on-spotlight p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="font-label text-label-sm text-on-spotlight-muted" data-design-text-token="label-sm">룰렛 결과</p>
+              <p id="modal-roulette-winner" class="font-title text-title-md text-on-spotlight truncate" data-design-text-token="title-md">
+                돌려서 정해보세요
+              </p>
+            </div>
+            <button type="button" id="modal-spin-btn" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">돌리기</span>
+            </button>
+          </div>
+
+          <button type="button" id="modal-assign-winner-btn" class="w-full py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">당첨된 할 일 배정하기</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const calendarDays = [
+        { day: 29, muted: true }, { day: 30, muted: true },
+        { day: 1, dots: ['timetable'] },
+        { day: 2, dots: ['timetable', 'schedule'] },
+        { day: 3, dots: ['timetable'] },
+        { day: 4, dots: ['schedule'] },
+        { day: 5, dots: [] },
+        { day: 6, dots: [] },
+        { day: 7, dots: ['timetable'] },
+        { day: 8, dots: ['timetable', 'schedule'], isToday: true },
+        { day: 9, dots: ['timetable', 'schedule'] },
+        { day: 10, dots: ['timetable', 'dday'], imminent: true },
+        { day: 11, dots: ['timetable'] },
+        { day: 12, dots: ['schedule'] },
+        { day: 13, dots: [] },
+        { day: 14, dots: ['timetable'] },
+        { day: 15, dots: ['timetable', 'schedule'] },
+        { day: 16, dots: ['timetable'] },
+        { day: 17, dots: ['dday'], priority: true },
+        { day: 18, dots: ['timetable'] },
+        { day: 19, dots: [] },
+        { day: 20, dots: [] },
+        { day: 21, dots: ['dday'] },
+        { day: 22, dots: ['timetable'] },
+        { day: 23, dots: ['schedule'] },
+        { day: 24, dots: ['dday'] },
+        { day: 25, dots: [] },
+        { day: 26, dots: [] },
+        { day: 27, dots: [] },
+        { day: 28, dots: ['timetable'] },
+        { day: 29, dots: ['schedule'] },
+        { day: 30, dots: ['timetable'] },
+        { day: 31, dots: ['schedule'] },
+        { day: 1, muted: true }, { day: 2, muted: true }
+      ];
+
+      const dayTasksMap = {
+        8: {
+          title: '12월 8일 화요일',
+          items: [
+            { id: 't1', time: '09:00', title: '자료구조', meta: '공학관 304호', kind: 'timetable', done: false },
+            { id: 's1', time: '10:00', title: '자기소개 답변 연습', meta: '', kind: 'schedule', done: true },
+            { id: 't2', time: '13:00', title: '일본어 회화', meta: '인문관 210호', kind: 'timetable', done: false },
+            { id: 's2', time: '14:00', title: '이력서 고치기', reminder: '10분 전 알림', kind: 'schedule', done: false },
+            { id: 's3', time: '19:30', title: '스터디 모임', reminder: '30분 전 알림', kind: 'schedule', done: false }
+          ]
+        },
+        9: {
+          title: '12월 9일 수요일',
+          items: [
+            { id: 't3', time: '10:30', title: '운영체제', meta: '공학관 201호', kind: 'timetable', done: false },
+            { id: 's4', time: '16:00', title: '모의 면접 피드백 정리', reminder: '10분 전 알림', kind: 'schedule', done: false }
+          ]
+        },
+        10: {
+          title: '12월 10일 목요일',
+          items: [
+            { id: 't4', time: '09:00', title: '자료구조', meta: '공학관 304호', kind: 'timetable', done: false },
+            { id: 's5', time: '18:00', title: '운영체제 보고서 마감', reminder: 'D-2 임박', kind: 'schedule', done: false }
+          ]
+        }
+      };
+
+      let selectedDay = 8;
+      let activeMode = 'daily';
+      let activeFilter = 'all';
+
+      const gridEl = document.getElementById('calendar-grid');
+      const taskListEl = document.getElementById('daily-task-list');
+      const dayTitleEl = document.getElementById('selected-day-title');
+      const daySubtitleEl = document.getElementById('selected-day-subtitle');
+
+      function renderCalendar() {
+        gridEl.innerHTML = '';
+        calendarDays.forEach((cell) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !!cell.muted;
+
+          const isSelected = !cell.muted && cell.day === selectedDay;
+          const isDdayHighlight = activeMode === 'dday' && !cell.muted && (cell.imminent || cell.priority);
+
+          btn.className = 'flex flex-col items-center justify-center py-gutter-xs rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+
+          const circle = document.createElement('span');
+          circle.textContent = String(cell.day);
+
+          if (cell.muted) {
+            circle.setAttribute('data-design-text-token', 'body-md');
+            circle.className = 'w-8 h-8 inline-flex items-center justify-center rounded-full font-body text-body-md text-light-on-surface-variant tabular-nums';
+          } else if (isSelected) {
+            circle.setAttribute('data-design-text-token', 'label-lg');
+            circle.className = 'w-8 h-8 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary font-label text-label-lg tabular-nums';
+          } else if (isDdayHighlight) {
+            circle.setAttribute('data-design-text-token', 'label-lg');
+            circle.className = 'w-8 h-8 inline-flex items-center justify-center rounded-full bg-spotlight text-on-spotlight font-label text-label-lg tabular-nums';
+          } else {
+            circle.setAttribute('data-design-text-token', 'body-md');
+            circle.className = 'w-8 h-8 inline-flex items-center justify-center rounded-full font-body text-body-md text-light-on-surface tabular-nums hover:bg-light-surface-container';
+          }
+
+          const dotsWrap = document.createElement('div');
+          dotsWrap.className = 'h-2 flex items-center justify-center gap-1 mt-0.5';
+
+          if (!cell.muted && cell.dots && cell.dots.length > 0) {
+            cell.dots.forEach((d) => {
+              if (activeMode === 'daily' && d === 'dday') return;
+              if (activeMode === 'dday' && d !== 'dday') return;
+              const dot = document.createElement('span');
+              if (d === 'timetable') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-light-primary';
+              } else if (d === 'schedule') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-on-schedule-container';
+              } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-on-amber-container';
+              }
+              dotsWrap.appendChild(dot);
+            });
+          }
+
+          btn.appendChild(circle);
+          btn.appendChild(dotsWrap);
+
+          if (!cell.muted) {
+            btn.addEventListener('click', () => {
+              selectedDay = cell.day;
+              renderCalendar();
+              renderTasks();
+            });
+          }
+
+          gridEl.appendChild(btn);
+        });
+      }
+
+      function renderTasks() {
+        const dayData = dayTasksMap[selectedDay] || {
+          title: `12월 ${selectedDay}일`,
+          items: [
+            { id: `d-${selectedDay}`, time: '09:00', title: '자율 학습 및 복습', meta: '시간표 외', kind: 'schedule', done: false }
+          ]
+        };
+
+        const timetableCount = dayData.items.filter((i) => i.kind === 'timetable').length;
+        const scheduleCount = dayData.items.filter((i) => i.kind === 'schedule').length;
+
+        dayTitleEl.textContent = dayData.title;
+        daySubtitleEl.textContent = `시간표 ${timetableCount}개 · 일정 ${scheduleCount}개`;
+
+        const filtered = dayData.items.filter((item) => {
+          if (activeFilter === 'all') return true;
+          return item.kind === activeFilter;
+        });
+
+        taskListEl.innerHTML = '';
+        filtered.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-md flex items-center justify-between gap-gutter-md';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-start gap-gutter-md min-w-0';
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'font-body text-body-sm text-light-on-surface-variant tabular-nums pt-0.5 shrink-0';
+          timeEl.setAttribute('data-design-text-token', 'body-sm');
+          timeEl.textContent = item.time;
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'flex flex-col gap-gutter-xs min-w-0';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'flex items-center gap-gutter-sm flex-wrap';
+
+          const badge = document.createElement('span');
+          badge.setAttribute('data-design-text-token', 'label-sm');
+          if (item.kind === 'timetable') {
+            badge.className = 'px-gutter-sm py-0.5 rounded-full bg-timetable-container text-on-timetable-container font-label text-label-sm shrink-0';
+            badge.textContent = '시간표';
+          } else {
+            badge.className = 'px-gutter-sm py-0.5 rounded-full bg-schedule-container text-on-schedule-container font-label text-label-sm shrink-0';
+            badge.textContent = '일정';
+          }
+
+          const titleEl = document.createElement('span');
+          titleEl.setAttribute('data-design-text-token', 'body-md');
+          titleEl.className = item.done
+            ? 'font-body text-body-md text-light-on-surface-variant line-through'
+            : 'font-body text-body-md text-light-on-surface';
+          titleEl.textContent = item.title;
+
+          titleRow.appendChild(badge);
+          titleRow.appendChild(titleEl);
+          textWrap.appendChild(titleRow);
+
+          if (item.meta) {
+            const metaEl = document.createElement('span');
+            metaEl.setAttribute('data-design-text-token', 'body-sm');
+            metaEl.className = 'font-body text-body-sm text-light-on-surface-variant';
+            metaEl.textContent = item.meta;
+            textWrap.appendChild(metaEl);
+          }
+
+          left.appendChild(timeEl);
+          left.appendChild(textWrap);
+          row.appendChild(left);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-gutter-sm shrink-0';
+
+          if (item.reminder) {
+            const rem = document.createElement('span');
+            rem.setAttribute('data-design-text-token', 'label-sm');
+            rem.className = 'px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container font-label text-label-sm tabular-nums';
+            rem.textContent = item.reminder;
+            right.appendChild(rem);
+          }
+
+          if (item.kind === 'schedule') {
+            const checkBtn = document.createElement('button');
+            checkBtn.type = 'button';
+            checkBtn.setAttribute('aria-label', `${item.title} 완료 표시`);
+            checkBtn.className = item.done
+              ? 'w-6 h-6 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center'
+              : 'w-6 h-6 rounded-sm border border-light-outline bg-light-surface text-transparent inline-flex items-center justify-center';
+            checkBtn.innerHTML = '<span class="material-symbols-outlined">check</span>';
+            checkBtn.addEventListener('click', () => {
+              item.done = !item.done;
+              renderTasks();
+            });
+            right.appendChild(checkBtn);
+          }
+
+          row.appendChild(right);
+          taskListEl.appendChild(row);
+        });
+      }
+
+      const tabDaily = document.getElementById('home-tab-daily');
+      const tabDday = document.getElementById('home-tab-dday');
+      const panelDaily = document.getElementById('home-panel-daily');
+      const panelDday = document.getElementById('home-panel-dday');
+
+      function setMode(mode) {
+        activeMode = mode;
+        const isDaily = mode === 'daily';
+
+        tabDaily.setAttribute('aria-selected', String(isDaily));
+        tabDaily.className = isDaily
+          ? 'px-gutter-md py-gutter-xs rounded-md bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change ease-state-change'
+          : 'px-gutter-md py-gutter-xs rounded-md text-on-spotlight-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-spotlight';
+
+        tabDday.setAttribute('aria-selected', String(!isDaily));
+        tabDday.className = !isDaily
+          ? 'px-gutter-md py-gutter-xs rounded-md bg-light-surface text-light-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change ease-state-change'
+          : 'px-gutter-md py-gutter-xs rounded-md text-on-spotlight-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-spotlight';
+
+        if (isDaily) {
+          panelDaily.classList.remove('hidden');
+          panelDaily.classList.add('flex');
+          panelDday.classList.add('hidden');
+          panelDday.classList.remove('flex');
+        } else {
+          panelDday.classList.remove('hidden');
+          panelDday.classList.add('flex');
+          panelDaily.classList.add('hidden');
+          panelDaily.classList.remove('flex');
+        }
+
+        renderCalendar();
+      }
+
+      tabDaily.addEventListener('click', () => setMode('daily'));
+      tabDday.addEventListener('click', () => setMode('dday'));
+
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            const active = c.getAttribute('data-filter') === activeFilter;
+            c.className = active
+              ? 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+              : 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          });
+          renderTasks();
+        });
+      });
+
+      // Add Task Modal (Direct Input vs Random Roulette)
+      const addModal = document.getElementById('add-task-modal');
+      const modalDayLabel = document.getElementById('modal-day-label');
+      const addModeDirect = document.getElementById('add-mode-direct');
+      const addModeRoulette = document.getElementById('add-mode-roulette');
+      const directForm = document.getElementById('direct-add-form');
+      const roulettePanel = document.getElementById('roulette-add-panel');
+      const rouletteChips = document.getElementById('modal-roulette-chips');
+      const rouletteWinnerEl = document.getElementById('modal-roulette-winner');
+
+      let modalRoulettePool = ['이력서 고치기', '영단어 30개 암기', '코딩 테스트 2문제'];
+      let modalWinner = null;
+
+      function renderModalRouletteChips() {
+        rouletteChips.innerHTML = '';
+        modalRoulettePool.forEach((item, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm';
+          chip.textContent = `${item} ×`;
+          chip.addEventListener('click', () => {
+            if (modalRoulettePool.length <= 1) return;
+            modalRoulettePool.splice(idx, 1);
+            renderModalRouletteChips();
+          });
+          rouletteChips.appendChild(chip);
+        });
+      }
+
+      document.getElementById('open-add-modal-btn').addEventListener('click', () => {
+        const dayTitle = (dayTasksMap[selectedDay] && dayTasksMap[selectedDay].title) || `12월 ${selectedDay}일`;
+        modalDayLabel.textContent = dayTitle;
+        renderModalRouletteChips();
+        addModal.classList.remove('hidden');
+        addModal.classList.add('flex');
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        addModal.classList.add('hidden');
+        addModal.classList.remove('flex');
+      });
+
+      addModeDirect.addEventListener('click', () => {
+        addModeDirect.setAttribute('aria-selected', 'true');
+        addModeDirect.className = 'py-gutter-sm rounded-md bg-light-surface text-light-primary shadow-sm font-label text-label-sm';
+        addModeRoulette.setAttribute('aria-selected', 'false');
+        addModeRoulette.className = 'py-gutter-sm rounded-md text-light-on-surface-variant font-label text-label-sm';
+        directForm.classList.remove('hidden');
+        directForm.classList.add('flex');
+        roulettePanel.classList.add('hidden');
+        roulettePanel.classList.remove('flex');
+      });
+
+      addModeRoulette.addEventListener('click', () => {
+        addModeRoulette.setAttribute('aria-selected', 'true');
+        addModeRoulette.className = 'py-gutter-sm rounded-md bg-light-surface text-light-primary shadow-sm font-label text-label-sm';
+        addModeDirect.setAttribute('aria-selected', 'false');
+        addModeDirect.className = 'py-gutter-sm rounded-md text-light-on-surface-variant font-label text-label-sm';
+        roulettePanel.classList.remove('hidden');
+        roulettePanel.classList.add('flex');
+        directForm.classList.add('hidden');
+        directForm.classList.remove('flex');
+      });
+
+      function addTaskToSelectedDay(title, time, kind) {
+        if (!dayTasksMap[selectedDay]) {
+          dayTasksMap[selectedDay] = { title: `12월 ${selectedDay}일`, items: [] };
+        }
+        dayTasksMap[selectedDay].items.push({
+          id: `custom-${Date.now()}`,
+          time: time || '16:00',
+          title,
+          meta: '',
+          kind: kind || 'schedule',
+          done: false
+        });
+        renderTasks();
+        addModal.classList.add('hidden');
+        addModal.classList.remove('flex');
+      }
+
+      directForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleInput = document.getElementById('direct-task-title');
+        const timeInput = document.getElementById('direct-task-time');
+        const kindSelect = document.getElementById('direct-task-kind');
+        const title = titleInput.value.trim();
+        if (!title) return;
+        addTaskToSelectedDay(title, timeInput.value.trim(), kindSelect.value);
+        titleInput.value = '';
+      });
+
+      document.getElementById('modal-roulette-add-btn').addEventListener('click', () => {
+        const input = document.getElementById('modal-roulette-input');
+        const val = input.value.trim();
+        if (!val) return;
+        modalRoulettePool.push(val);
+        input.value = '';
+        renderModalRouletteChips();
+      });
+
+      document.getElementById('modal-spin-btn').addEventListener('click', () => {
+        if (modalRoulettePool.length === 0) return;
+        const idx = Math.floor(Math.random() * modalRoulettePool.length);
+        modalWinner = modalRoulettePool[idx];
+        rouletteWinnerEl.textContent = modalWinner;
+      });
+
+      document.getElementById('modal-assign-winner-btn').addEventListener('click', () => {
+        if (!modalWinner) {
+          const idx = Math.floor(Math.random() * modalRoulettePool.length);
+          modalWinner = modalRoulettePool[idx];
+        }
+        if (modalWinner) {
+          addTaskToSelectedDay(modalWinner, '16:00', 'schedule');
+        }
+      });
+
+      renderCalendar();
+      renderTasks();
+    })();
+  </script>
+
+
+</body></html>

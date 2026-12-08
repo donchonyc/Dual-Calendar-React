@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 룰렛 — 스마트 플래너</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f9c64b282e3059a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-container': '#FDF3E7',
+        'on-amber-container': '#7A4B16',
+        'timetable-container': '#EEF0FF',
+        'on-timetable-container': '#2A39B8',
+        'schedule-container': '#E6F5F1',
+        'on-schedule-container': '#0F5C4D',
+        'spotlight': '#13151A',
+        'on-spotlight': '#FFFFFF',
+        'on-spotlight-muted': '#A1A7B3',
+        'light-primary': '#3E4FD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DFE0FF',
+        'light-on-primary-container': '#00179C',
+        'light-secondary': '#545A8F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8EAFA',
+        'light-on-secondary-container': '#252C5D',
+        'light-tertiary': '#7C3200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#562000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#13151A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F7FB',
+        'light-surface-container': '#EEF0F6',
+        'light-surface-container-high': '#E4E7F0',
+        'light-on-surface': '#13151A',
+        'light-on-surface-variant': '#5C5D6C',
+        'light-outline': '#757686',
+        'light-outline-variant': '#E6E8F0',
+        'dark-primary': '#BCC2FF',
+        'dark-on-primary': '#00179C',
+        'dark-primary-container': '#2033BB',
+        'dark-on-primary-container': '#DFE0FF',
+        'dark-secondary': '#BCC2FE',
+        'dark-on-secondary': '#252C5D',
+        'dark-secondary-container': '#3C4375',
+        'dark-on-secondary-container': '#DFE0FF',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#562000',
+        'dark-tertiary-container': '#793000',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131B',
+        'dark-on-background': '#E3E1ED',
+        'dark-surface': '#1A1B23',
+        'dark-surface-container-lowest': '#12131B',
+        'dark-surface-container-low': '#1E1F27',
+        'dark-surface-container': '#262730',
+        'dark-surface-container-high': '#30313C',
+        'dark-on-surface': '#E3E1ED',
+        'dark-on-surface-variant': '#C5C5D7',
+        'dark-outline': '#8F8FA0',
+        'dark-outline-variant': '#343542',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    #wheel-svg {
+      transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-light-background">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-section flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            랜덤 우선순위 · 망설일 때 돌려보세요
+          </p>
+          <span id="task-count-pill" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            후보 5개
+          </span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          오늘 뭐부터 할까요?
+        </h1>
+      </header>
+
+      <!-- Target Day Selector -->
+      <section aria-label="배정할 날짜 선택" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            배정할 날짜
+          </span>
+          <span id="selected-day-label" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">
+            12월 8일 화요일
+          </span>
+        </div>
+        <div id="day-pills" class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-day="12월 8일 화요일" class="day-pill py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">12/8 (화)</span>
+          </button>
+          <button type="button" data-day="12월 9일 수요일" class="day-pill py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">12/9 (수)</span>
+          </button>
+          <button type="button" data-day="12월 10일 목요일" class="day-pill py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">12/10 (목)</span>
+          </button>
+          <button type="button" data-day="12월 11일 금요일" class="day-pill py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">12/11 (금)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Interactive Roulette Wheel Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col items-center gap-gutter-lg">
+        <!-- Pointer + Wheel Container -->
+        <div class="relative flex flex-col items-center justify-center">
+          <!-- Top Pointer -->
+          <div class="z-10 -mb-2 flex items-center justify-center">
+            <span class="material-symbols-outlined text-spotlight" style="font-variation-settings: &#39;FILL&#39; 1;">arrow_drop_down</span>
+          </div>
+
+          <!-- SVG Roulette Wheel -->
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <svg id="wheel-svg" viewBox="0 0 240 240" class="w-64 h-64 rounded-full shadow-sm" aria-label="할 일 룰렛 휠"></svg>
+            <!-- Center Hub -->
+            <button type="button" id="center-spin-btn" aria-label="룰렛 돌리기" class="absolute w-14 h-14 rounded-full bg-spotlight text-on-spotlight border-4 border-light-surface shadow-sm flex items-center justify-center font-label text-label-sm transition-transform duration-state-change ease-state-change active:scale-95">
+              <span data-design-text-token="label-sm">GO</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Spin Action Button -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="spin-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">casino</span>
+          <span data-design-text-token="label-lg">룰렛 돌리기</span>
+        </button>
+      </article>
+
+      <!-- Result Spotlight Card -->
+      <article id="result-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-spotlight text-on-spotlight p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-amber-container text-on-amber-container font-label text-label-sm" data-design-text-token="label-sm">
+            추천 할 일
+          </span>
+          <span id="result-day-badge" class="font-body text-body-sm text-on-spotlight-muted tabular-nums" data-design-text-token="body-sm">
+            12월 8일 화요일
+          </span>
+        </header>
+
+        <p id="result-title" class="font-headline text-headline-md text-on-spotlight" data-design-text-token="headline-md">
+          이력서 고치기
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="respin-btn" class="py-gutter-md px-gutter-md rounded-md bg-dark-surface-container-high text-on-spotlight font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container">
+            <span data-design-text-token="label-lg">다시 돌리기</span>
+          </button>
+          <button type="button" id="assign-btn" class="py-gutter-md px-gutter-md rounded-md bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">이 날에 배정</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- User Task Input & Pool List -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            룰렛에 넣을 할 일
+          </h2>
+          <span id="pool-count-text" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">
+            5개 입력됨
+          </span>
+        </header>
+
+        <!-- Add Task Input Row -->
+        <form id="add-task-form" class="flex items-center gap-gutter-sm">
+          <input type="text" id="new-task-input" placeholder="할 일을 입력해 추가하세요" aria-label="새 할 일 이름" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">추가</span>
+          </button>
+        </form>
+
+        <!-- Editable Task Pool -->
+        <div id="task-pool-list" class="divide-y divide-light-outline-variant"></div>
+      </article>
+
+      <!-- Assigned Tasks for Selected Day -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 id="assigned-heading" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+            12월 8일 화요일 배정됨
+          </h2>
+          <span id="assigned-count" class="font-label text-label-sm text-on-schedule-container px-gutter-sm py-0.5 rounded-full bg-schedule-container tabular-nums" data-design-text-token="label-sm">
+            1개
+          </span>
+        </header>
+
+        <div id="assigned-list" class="divide-y divide-light-outline-variant"></div>
+      </article>
+
+    </main>
+
+    <!-- Bottom App Navigation Bar -->
+    <nav aria-label="하단 메뉴" class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+      <div class="grid grid-cols-4 text-center">
+        <a href="#calendar-home" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">캘린더</span>
+        </a>
+        <a href="#weekly" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">date_range</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">주간</span>
+        </a>
+        <a href="#shared" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">groups</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">공유</span>
+        </a>
+        <a href="#settings" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">설정</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const sliceColors = ['#3E4FD3', '#0F5C4D', '#545A8F', '#7C3200', '#2033BB', '#284B63'];
+
+      let tasks = [
+        '이력서 고치기',
+        '자기소개 답변 연습',
+        '운영체제 보고서',
+        '영단어 30개 암기',
+        '코딩 테스트 2문제'
+      ];
+
+      let selectedDay = '12월 8일 화요일';
+      let currentWinner = tasks[0];
+      let currentRotation = 0;
+      let isSpinning = false;
+
+      const assignedByDay = {
+        '12월 8일 화요일': ['자기소개 답변 연습'],
+        '12월 9일 수요일': [],
+        '12월 10일 목요일': [],
+        '12월 11일 금요일': []
+      };
+
+      const wheelSvg = document.getElementById('wheel-svg');
+      const taskCountPill = document.getElementById('task-count-pill');
+      const poolCountText = document.getElementById('pool-count-text');
+      const poolListEl = document.getElementById('task-pool-list');
+      const resultTitleEl = document.getElementById('result-title');
+      const resultDayBadge = document.getElementById('result-day-badge');
+      const selectedDayLabel = document.getElementById('selected-day-label');
+      const assignedHeading = document.getElementById('assigned-heading');
+      const assignedCount = document.getElementById('assigned-count');
+      const assignedListEl = document.getElementById('assigned-list');
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function renderWheel() {
+        wheelSvg.innerHTML = '';
+        const count = tasks.length;
+        if (count === 0) return;
+
+        const cx = 120;
+        const cy = 120;
+        const r = 116;
+        const sliceAngle = 360 / count;
+
+        tasks.forEach((label, idx) => {
+          const startAngle = idx * sliceAngle;
+          const endAngle = (idx + 1) * sliceAngle;
+
+          const start = polarToCartesian(cx, cy, r, endAngle);
+          const end = polarToCartesian(cx, cy, r, startAngle);
+          const largeArc = sliceAngle > 180 ? 1 : 0;
+
+          const d = count === 1
+            ? `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`
+            : `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', sliceColors[idx % sliceColors.length]);
+          path.setAttribute('stroke', '#FFFFFF');
+          path.setAttribute('stroke-width', '2');
+          wheelSvg.appendChild(path);
+
+          const midAngle = startAngle + sliceAngle / 2;
+          const textPos = polarToCartesian(cx, cy, r * 0.62, midAngle);
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', textPos.x);
+          text.setAttribute('y', textPos.y);
+          text.setAttribute('fill', '#FFFFFF');
+          text.setAttribute('font-size', count > 6 ? '10' : '11');
+          text.setAttribute('font-weight', '700');
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('dominant-baseline', 'middle');
+          text.setAttribute('transform', `rotate(${midAngle - 90}, ${textPos.x}, ${textPos.y})`);
+          text.textContent = label.length > 7 ? label.slice(0, 6) + '…' : label;
+          wheelSvg.appendChild(text);
+        });
+      }
+
+      function renderTaskPool() {
+        taskCountPill.textContent = `후보 ${tasks.length}개`;
+        poolCountText.textContent = `${tasks.length}개 입력됨`;
+        poolListEl.innerHTML = '';
+
+        tasks.forEach((task, index) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-sm flex items-center justify-between gap-gutter-md';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-gutter-sm min-w-0';
+
+          const num = document.createElement('span');
+          num.setAttribute('data-design-text-token', 'label-sm');
+          num.className = 'w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center tabular-nums shrink-0';
+          num.textContent = String(index + 1);
+
+          const name = document.createElement('span');
+          name.setAttribute('data-design-text-token', 'body-md');
+          name.className = 'font-body text-body-md text-light-on-surface truncate';
+          name.textContent = task;
+
+          left.appendChild(num);
+          left.appendChild(name);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', `${task} 삭제`);
+          removeBtn.className = 'p-1 rounded-md text-light-on-surface-variant hover:text-light-error transition-colors duration-state-change ease-state-change shrink-0';
+          removeBtn.innerHTML = '<span class="material-symbols-outlined">close</span>';
+          removeBtn.addEventListener('click', () => {
+            if (tasks.length <= 2) return;
+            tasks.splice(index, 1);
+            renderWheel();
+            renderTaskPool();
+          });
+
+          row.appendChild(left);
+          row.appendChild(removeBtn);
+          poolListEl.appendChild(row);
+        });
+      }
+
+      function renderAssigned() {
+        const list = assignedByDay[selectedDay] || [];
+        selectedDayLabel.textContent = selectedDay;
+        resultDayBadge.textContent = selectedDay;
+        assignedHeading.textContent = `${selectedDay} 배정됨`;
+        assignedCount.textContent = `${list.length}개`;
+
+        assignedListEl.innerHTML = '';
+        if (list.length === 0) {
+          const empty = document.createElement('p');
+          empty.setAttribute('data-design-text-token', 'body-sm');
+          empty.className = 'py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant';
+          empty.textContent = '아직 배정된 할 일이 없어요. 룰렛을 돌려보세요!';
+          assignedListEl.appendChild(empty);
+          return;
+        }
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-md flex items-center justify-between gap-gutter-md';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-gutter-sm min-w-0';
+
+          const badge = document.createElement('span');
+          badge.setAttribute('data-design-text-token', 'label-sm');
+          badge.className = 'px-gutter-sm py-0.5 rounded-full bg-schedule-container text-on-schedule-container font-label text-label-sm shrink-0';
+          badge.textContent = '배정';
+
+          const title = document.createElement('span');
+          title.setAttribute('data-design-text-token', 'body-md');
+          title.className = 'font-body text-body-md text-light-on-surface truncate';
+          title.textContent = item;
+
+          left.appendChild(badge);
+          left.appendChild(title);
+          row.appendChild(left);
+          assignedListEl.appendChild(row);
+        });
+      }
+
+      function spinWheel() {
+        if (isSpinning || tasks.length === 0) return;
+        isSpinning = true;
+
+        const winnerIdx = Math.floor(Math.random() * tasks.length);
+        const sliceAngle = 360 / tasks.length;
+        const targetSliceCenter = winnerIdx * sliceAngle + sliceAngle / 2;
+        const extraSpins = 360 * 5;
+        const desiredMod = (360 - targetSliceCenter) % 360;
+        const currentMod = currentRotation % 360;
+        const delta = (desiredMod - currentMod + 360) % 360;
+
+        currentRotation += extraSpins + delta;
+        wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+          currentWinner = tasks[winnerIdx];
+          resultTitleEl.textContent = currentWinner;
+          isSpinning = false;
+        }, 3250);
+      }
+
+      document.getElementById('spin-btn').addEventListener('click', spinWheel);
+      document.getElementById('center-spin-btn').addEventListener('click', spinWheel);
+      document.getElementById('respin-btn').addEventListener('click', spinWheel);
+
+      document.getElementById('assign-btn').addEventListener('click', () => {
+        if (!currentWinner) return;
+        if (!assignedByDay[selectedDay]) assignedByDay[selectedDay] = [];
+        assignedByDay[selectedDay].unshift(currentWinner);
+        renderAssigned();
+      });
+
+      document.getElementById('add-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-task-input');
+        const val = input.value.trim();
+        if (!val) return;
+        tasks.push(val);
+        input.value = '';
+        renderWheel();
+        renderTaskPool();
+      });
+
+      document.querySelectorAll('.day-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedDay = pill.getAttribute('data-day');
+          document.querySelectorAll('.day-pill').forEach((p) => {
+            const active = p.getAttribute('data-day') === selectedDay;
+            p.className = active
+              ? 'day-pill py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change'
+              : 'day-pill py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change';
+          });
+          renderAssigned();
+        });
+      });
+
+      renderWheel();
+      renderTaskPool();
+      renderAssigned();
+    })();
+  </script>
+
+
+</body></html>
