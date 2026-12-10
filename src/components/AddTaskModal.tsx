@@ -6,6 +6,7 @@ interface AddTaskModalProps {
   isOpen: boolean;
   selectedDateLabel: string;
   initialMode?: AddModalMode;
+  initialTime?: string;
   roulettePool: string[];
   isSpinning: boolean;
   rotation: number;
@@ -23,6 +24,7 @@ export function AddTaskModal({
   isOpen,
   selectedDateLabel,
   initialMode = 'direct',
+  initialTime,
   roulettePool,
   isSpinning,
   rotation,
@@ -49,8 +51,12 @@ export function AddTaskModal({
     if (isOpen) {
       setMode(initialMode);
       setDirectError(null);
+      if (initialTime) {
+        setDirectTime(initialTime);
+        setRouletteTime(initialTime);
+      }
     }
-  }, [isOpen, initialMode]);
+  }, [isOpen, initialMode, initialTime]);
 
   useEffect(() => {
     if (!isOpen) return;

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AddTaskModal } from './components/AddTaskModal';
-import { CalendarView } from './components/CalendarView';
+import { CalendarSidebar } from './components/CalendarSidebar';
 import { SettingsView } from './components/SettingsView';
 import { ShareView } from './components/ShareView';
 import { TeamCalendarIcon } from './components/TeamCalendarIcon';
+import { WeekCalendarView } from './components/WeekCalendarView';
 import { WeeklyView } from './components/WeeklyView';
 import {
   DEFAULT_DDAYS,
@@ -51,6 +52,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: string }[] = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('calendar');
+  const [tasksOpen, setTasksOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string>(() =>
     loadFromStorage(STORAGE_KEYS.selectedDate, TODAY_ISO)
   );
@@ -74,6 +76,9 @@ export default function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [addModalInitialMode, setAddModalInitialMode] =
     useState<AddModalMode>('direct');
+  const [addModalInitialTime, setAddModalInitialTime] = useState<
+    string | undefined
+  >(undefined);
   const [currentWinner, setCurrentWinner] = useState<string | null>(null);
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -370,9 +375,14 @@ export default function App() {
     setItemsByDate({});
   };
 
-  const openAddModal = (dateIso?: string, mode: AddModalMode = 'direct') => {
+  const openAddModal = (
+    dateIso?: string,
+    mode: AddModalMode = 'direct',
+    time?: string
+  ) => {
     if (dateIso) setSelectedDate(dateIso);
     setAddModalInitialMode(mode);
+    setAddModalInitialTime(time);
     setIsAddModalOpen(true);
   };
 
@@ -392,121 +402,213 @@ export default function App() {
     );
   };
 
+  const sidebar = (
+    <CalendarSidebar
+      selectedDate={selectedDate}
+      itemsByDate={itemsByDate}
+      ddays={ddays}
+      tasksOpen={tasksOpen}
+      onToggleTasks={() => setTasksOpen((open) => !open)}
+      onSelectDate={setSelectedDate}
+      onOpenAddModal={() => openAddModal(selectedDate, 'direct')}
+      onToggleItemDone={handleToggleItemDone}
+      onRemoveItem={handleRemoveItem}
+      onToggleDDayChecklist={handleToggleDDayChecklist}
+      onAddDDay={handleAddDDay}
+    />
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background">
-      {/* Desktop Top Navigation Bar */}
-      <header className="hidden lg:block sticky top-0 z-30 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => setActiveTab('calendar')}
-            className="text-[18px] font-extrabold tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0 cursor-pointer"
-          >
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background">
+      {/* App bar */}
+      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-light-outline-variant bg-light-surface px-3 dark:border-dark-outline-variant dark:bg-dark-surface lg:px-4">
+        <button
+          type="button"
+          onClick={() => setActiveTab('calendar')}
+          className="flex min-w-0 cursor-pointer items-center gap-2"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              calendar_month
+            </span>
+          </span>
+          <span className="truncate text-[15px] font-extrabold tracking-tight text-light-on-surface dark:text-dark-on-surface">
             스마트 플래너
-          </button>
+          </span>
+        </button>
 
-          <nav aria-label="주 메뉴" className="flex items-center gap-6">
-            {NAV_ITEMS.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 py-2 text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
-                    active
-                      ? 'text-light-primary dark:text-dark-primary border-light-primary dark:border-dark-primary'
-                      : 'text-light-on-surface-variant dark:text-dark-on-surface-variant border-transparent hover:text-light-on-surface dark:hover:text-dark-on-surface'
-                  }`}
-                >
-                  {renderNavIcon(item.icon, active, 'w-[18px] h-[18px]')}
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
+        <span className="hidden h-5 w-px bg-light-outline-variant dark:bg-dark-outline-variant sm:block" />
+        <span className="hidden text-[12px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant sm:inline">
+          {NAV_ITEMS.find((item) => item.id === activeTab)?.label}
+        </span>
 
+        <div className="ml-auto flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => openAddModal(selectedDate, 'direct')}
-            className="min-h-[40px] px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[13px] font-bold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => {
+              setActiveTab('calendar');
+              setTasksOpen(true);
+            }}
+            aria-label="할 일 패널 열기"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-light-on-surface-variant transition-colors hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:focus-visible:ring-dark-primary lg:hidden"
           >
-            + 할 일 추가
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              checklist
+            </span>
           </button>
         </div>
       </header>
 
-      {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-md lg:max-w-5xl mx-auto pb-24 lg:px-6 lg:py-6">
-        {activeTab === 'calendar' && (
-          <CalendarView
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            itemsByDate={itemsByDate}
-            ddays={ddays}
-            onToggleItemDone={handleToggleItemDone}
-            onRemoveItem={handleRemoveItem}
-            onToggleDDayChecklist={handleToggleDDayChecklist}
-            onAddDDay={handleAddDDay}
-            onOpenAddModal={() => openAddModal(selectedDate, 'direct')}
-          />
-        )}
-
-        {activeTab === 'weekly' && (
-          <WeeklyView
-            selectedDate={selectedDate}
-            itemsByDate={itemsByDate}
-            onOpenAddModalForDate={(dateIso) => openAddModal(dateIso, 'direct')}
-            onToggleComplete={handleToggleItemDone}
-            onRemoveItem={handleRemoveItem}
-            onMoveItem={handleMoveItem}
-          />
-        )}
-
-        {activeTab === 'share' && (
-          <ShareView
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            itemsByDate={itemsByDate}
-            teamMembers={teamMembers}
-            onToggleMemberVisibility={handleToggleMemberVisibility}
-            onAddTeamEventToMyCalendar={handleAddTeamEventToMyCalendar}
-          />
-        )}
-
-        {activeTab === 'settings' && (
-          <SettingsView
-            settings={settings}
-            onUpdateSettings={handleUpdateSettings}
-            onResetAll={handleResetAll}
-            onClearAssigned={handleClearAssigned}
-          />
-        )}
-      </main>
-
-      {/* Mobile Bottom App Navigation Bar */}
-      <nav
-        aria-label="하단 메뉴"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-t border-light-outline-variant dark:border-dark-outline-variant"
-      >
-        <div className="max-w-md mx-auto grid grid-cols-4 h-16">
+      <div className="flex min-h-0 flex-1 pb-16 lg:pb-0">
+        {/* Desktop icon rail */}
+        <nav
+          aria-label="주 메뉴"
+          className="hidden w-[56px] shrink-0 flex-col items-center gap-1 border-r border-light-outline-variant bg-light-surface py-3 dark:border-dark-outline-variant dark:bg-dark-surface lg:flex"
+        >
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (item.id !== 'calendar') setTasksOpen(false);
+                }}
+                title={item.label}
+                aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+                className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary ${
+                  active
+                    ? 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container'
+                    : 'text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container'
+                }`}
+              >
+                {renderNavIcon(item.icon, active, 'w-[18px] h-[18px]')}
+              </button>
+            );
+          })}
+
+          <span className="my-1.5 h-px w-6 bg-light-outline-variant dark:bg-dark-outline-variant" />
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('calendar');
+              setTasksOpen((open) => !open);
+            }}
+            title="할 일 패널"
+            aria-label="할 일 패널"
+            aria-pressed={tasksOpen}
+            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary ${
+              tasksOpen
+                ? 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container'
+                : 'text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              checklist
+            </span>
+          </button>
+        </nav>
+
+        {/* Desktop sidebar: mini month + collapsible tasks */}
+        {activeTab === 'calendar' && (
+          <aside
+            aria-label="캘린더 사이드바"
+            className="hidden w-[272px] shrink-0 flex-col overflow-y-auto border-r border-light-outline-variant bg-light-surface dark:border-dark-outline-variant dark:bg-dark-surface lg:flex"
+          >
+            {sidebar}
+          </aside>
+        )}
+
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          {activeTab === 'calendar' && (
+            <WeekCalendarView
+              selectedDate={selectedDate}
+              itemsByDate={itemsByDate}
+              ddays={ddays}
+              onSelectDate={setSelectedDate}
+              onOpenAddForDate={(dateIso, time) =>
+                openAddModal(dateIso, 'direct', time)
+              }
+              onToggleItemDone={handleToggleItemDone}
+              onRemoveItem={handleRemoveItem}
+            />
+          )}
+
+          {activeTab === 'weekly' && (
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-5xl px-5 py-5 lg:px-8">
+                <WeeklyView
+                  selectedDate={selectedDate}
+                  itemsByDate={itemsByDate}
+                  onOpenAddModalForDate={(dateIso) =>
+                    openAddModal(dateIso, 'direct')
+                  }
+                  onToggleComplete={handleToggleItemDone}
+                  onRemoveItem={handleRemoveItem}
+                  onMoveItem={handleMoveItem}
+                />
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'share' && (
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-5xl px-5 py-5 lg:px-8">
+                <ShareView
+                  selectedDate={selectedDate}
+                  onSelectDate={setSelectedDate}
+                  itemsByDate={itemsByDate}
+                  teamMembers={teamMembers}
+                  onToggleMemberVisibility={handleToggleMemberVisibility}
+                  onAddTeamEventToMyCalendar={handleAddTeamEventToMyCalendar}
+                />
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'settings' && (
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-5xl px-5 py-5 lg:px-8">
+                <SettingsView
+                  settings={settings}
+                  onUpdateSettings={handleUpdateSettings}
+                  onResetAll={handleResetAll}
+                  onClearAssigned={handleClearAssigned}
+                />
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
+
+      {/* Mobile bottom navigation */}
+      <nav
+        aria-label="하단 메뉴"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-light-outline-variant bg-light-surface/95 backdrop-blur-md dark:border-dark-outline-variant dark:bg-dark-surface/95 lg:hidden"
+      >
+        <div className="mx-auto grid h-16 max-w-md grid-cols-4">
+          {NAV_ITEMS.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (item.id !== 'calendar') setTasksOpen(false);
+                }}
+                aria-current={active ? 'page' : undefined}
+                className={`flex cursor-pointer flex-col items-center justify-center gap-0.5 transition-colors ${
                   active
                     ? 'text-light-primary dark:text-dark-primary'
-                    : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    : 'text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface'
                 }`}
               >
                 {renderNavIcon(item.icon, active, 'w-[22px] h-[22px]')}
-                <span className="text-[11px] leading-4 font-semibold">
+                <span className="text-[11px] font-semibold leading-4">
                   {item.label}
                 </span>
               </button>
@@ -515,11 +617,61 @@ export default function App() {
         </div>
       </nav>
 
+      {/* Mobile drawer: mini month + tasks */}
+      {tasksOpen && (
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="할 일 및 디데이 패널"
+        >
+          <div
+            className="absolute inset-0 bg-spotlight/50 backdrop-blur-[1px]"
+            onClick={() => setTasksOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 flex h-full w-[300px] max-w-[86vw] flex-col overflow-y-auto border-r border-light-outline-variant bg-light-surface shadow-2xl dark:border-dark-outline-variant dark:bg-dark-surface">
+            <div className="flex h-12 shrink-0 items-center justify-between border-b border-light-outline-variant px-3 dark:border-dark-outline-variant">
+              <span className="text-[13px] font-bold text-light-on-surface dark:text-dark-on-surface">
+                캘린더
+              </span>
+              <button
+                type="button"
+                onClick={() => setTasksOpen(false)}
+                aria-label="패널 닫기"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </div>
+            <CalendarSidebar
+              selectedDate={selectedDate}
+              itemsByDate={itemsByDate}
+              ddays={ddays}
+              tasksOpen={tasksOpen}
+              onToggleTasks={() => setTasksOpen((open) => !open)}
+              onSelectDate={(iso) => {
+                setSelectedDate(iso);
+                setTasksOpen(false);
+              }}
+              onOpenAddModal={() => openAddModal(selectedDate, 'direct')}
+              onToggleItemDone={handleToggleItemDone}
+              onRemoveItem={handleRemoveItem}
+              onToggleDDayChecklist={handleToggleDDayChecklist}
+              onAddDDay={handleAddDDay}
+            />
+          </aside>
+        </div>
+      )}
+
       {/* Add Task Modal (Direct Input vs Fun Roulette) */}
       <AddTaskModal
         isOpen={isAddModalOpen}
         selectedDateLabel={formatFullKoreanDate(selectedDate)}
         initialMode={addModalInitialMode}
+        initialTime={addModalInitialTime}
         roulettePool={roulettePool}
         isSpinning={isSpinning}
         rotation={rotation}
